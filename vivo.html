@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivo Brand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+     * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inika', serif;
+    }
+    body {
+        margin: 0;
+        background-color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Inika', serif;
+    }
+    ::-webkit-scrollbar{
+        display: none;
+    }
+    .main-header {
+        background-color: #DC9AF2; 
+        padding: 10px 20px;
+        display: grid;
+        grid-template-rows: auto auto;
+        width: 1440px;
+        height: 240px;
+        top: 10px;
+        border-radius: 5px;
+    }
+    .top-header-content{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo-container {
+        display: flex;
+        align-items: center;
+    }
+    .logo-container img{
+        margin-left: 30px;
+    }
+    .company-name {
+        font-weight: bold;
+        font-size: 1.5em;
+        color: black;
+        font-family: 'Inika', serif;
+    }
+    .search-container {
+        display: flex;
+        padding: 10px 450px;
+        margin: 20px;
+        max-width: 700px;
+        background-color: white;
+        border-radius: 10px;
+    }
+    .search-container input {
+        padding: 5px;
+        border: none;
+        outline: none;
+        border-radius: 4px 0 0 4px;
+        color: #e7e5e5;
+        font-size: 1.5rem;
+        margin-left: -420px;
+    }
+    .search{
+        margin-left: 500px;
+    }
+    .search-container{
+        pointer-events: none;
+    }
+    .nav-links ul {
+        list-style: none;
+        display: flex;
+    }
+    .nav-links ul li a {
+        text-decoration: none;
+        color: black;
+        display: flex;
+        font-weight: bold;
+        font-family: 'Inika', serif;
+        font-size: 1.2em;
+        padding: 10px 30px;
+    }
+    .header-actions {
+        display: flex;
+        align-items: center;
+    }
+    .header-actions img {
+        margin-right: 50px;
+        cursor: pointer;
+        font-size: 1.2em;
+    }
+    .register-btn {
+        background-color: #32cd32;
+        color: black;
+        border: none;
+        padding: 5px 25px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-right: 350px;
+        font-size: 15px;
+    }
+    .bottom-row {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+    }
+    .nav-links{
+        margin-right: 450px;
+    }
+    @media (max-width: 768px) {
+        .main-header {
+            width: 100%; 
+            height: auto;
+            padding: 10px;
+            display: block; 
+        }
+        .top-header-content {
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+        .logo-container {
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .logo-container img {
+            margin-left: 0; 
+        }
+        .search-container {
+            padding: 5px 10px;
+            margin: 10px auto;
+            max-width: 90%;
+            pointer-events: auto; 
+        }
+        .search-container input {
+            width: 100%;
+            margin-left: 0;
+            font-size: 1rem;
+        }
+        .search {
+            margin-left: 10px; 
+        }
+        .header-actions {
+            justify-content: center;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .register-btn {
+            margin-right: 0;
+            margin-left: 10px;
+        }
+        .bottom-row {
+            display: block; 
+            text-align: center;
+        }
+        .nav-links {
+            margin-right: 0; 
+            width: 100%;
+        }
+        .nav-links ul {
+            flex-direction: column; 
+            padding: 0;
+        }
+        .nav-links ul li a {
+            padding: 10px;
+            border-bottom: 1px solid #ddd; 
+        }
+    }
+
+    h1{
+        margin-left: 90px;
+        margin-top: 100px;
+        margin-bottom: -50px;
+    }
+    .products-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1200px;
+        margin: 100px;
+    }
+    .product-card {
+        background-color: #fff;
+        border-radius: 8px; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+    }
+    .product-card img {
+        width: 100%;
+        display: block;
+    }
+    .card-details {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        height: 100%; 
+    }
+    .name-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+    } 
+    .card-details h3 {
+        margin: 0;
+        font-size: 1em; 
+        color: #333;
+    }
+    .price {
+        font-weight: bold;
+        color: #333;
+        font-size: 0.9em;
+    }
+    .rating {
+        margin-bottom: 10px;
+        color: #f1c40f; 
+        font-size: 0.8em;
+    }
+    .add-to-card-btn {
+        width: 100%;
+        padding: 8px;
+        background-color: #ff9800; 
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        margin-bottom: 10px;
+        margin-top: auto; 
+    }
+    .color-options {
+        display: flex;
+        gap: 5px;
+    }
+    .color-swatch {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+    }
+    @media (max-width: 768px) {
+        h1 {
+            margin-left: 0;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .products-container {
+            grid-template-columns: repeat(2, 1fr); 
+            margin: 20px; 
+            gap: 15px;
+        }
+        .product-card {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        .name-price {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+    }
+
+
+
+     /* footer */
+    footer {
+        background-color: #DCFF16 ; 
+        padding: 40px 5% 20px;
+        color: #000;
+        font-family: 'Inika', serif;
+        margin-top: auto;
+        width: 1440px;
+        height: 335px;
+    }
+    .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 20px;
+    }
+    .footer-section {
+        flex: 1;
+        min-width: 220px;
+    }
+    .footer-section h4{
+        margin-bottom: 20px;
+    }
+    .brand-section {
+        min-width: 200px;
+    }
+    .logo {
+        background-color: transparent;
+        margin-left: -40px;
+        margin-top: -40px;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    li a {
+        color: #000;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 15px;
+        pointer-events: auto;
+    }
+    .contact-item {
+        margin-bottom: 10px;
+    }
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 20px auto 0;
+        text-align: right;
+    }
+    .social-icons img {
+        color: #000;
+        margin-left: 40px;
+    }
+    @media (max-width: 768px) {
+        footer {
+            width: 100%; 
+            height: auto; 
+            padding: 20px 5%; 
+        }
+        .footer-container {
+            flex-direction: column; 
+            gap: 30px;
+        }
+        .footer-section {
+            min-width: 100%;
+            text-align: center; 
+        }
+        .brand-section {
+            min-width: 100%;
+        }
+        .logo {
+            margin: 0 auto 10px;
+            display: block;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .social-icons img {
+            margin: 0 10px;
+        }
+    }
+
+
+
+
+</style>
+</head>
+<body>
+
+     <div data-aos="slide-right" data-aos-duration="1000">
+    <header class="main-header">
+    <div class="top-header-content">
+        <div class="logo-container">
+            <img src="logo.png" width="120px" alt="logo">
+            <div class="logo-graphic"></div> 
+        </div>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search For">
+            <img class="search"  src="search.png" width="24px" alt="search">
+        </div>
+        <div class="header-actions">
+            <img src="grocery-store.png" width="28px" alt="cart">
+            <img src="bell.png" width="28px" alt="bell">
+            <a href="register.html"><button class="register-btn">Log Out</button></a>
+        </div>
+    </div>
+    <div class="bottom-row">
+        <div class="company-name">Tech Company</div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>  
+    </div>     
+    </header>
+
+    <main>
+        <h1>Vivo Brands</h1>
+        <div class="products-container">
+        <div class="product-card">
+            <img src="Ellipse 76.png" alt="Vivo Y300">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo Y300</h3>
+                    <span class="price">$39799</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch teal"></span>
+                    <span class="color-swatch dark-teal"></span>
+                    <span class="color-swatch gray-blue"></span>
+                </div>
+            </div>
+        </div>
+         <div class="product-card">
+            <img src="Ellipse 89.png" alt="Vivo Y39">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo Y39</h3>
+                    <span class="price">$19000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch dark-brown"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 120.png" alt="Vivo Y19">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo Y19</h3>
+                    <span class="price">$12500</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch black"></span>
+                    <span class="color-swatch teal"></span>
+                </div>
+            </div>
+        </div>
+         <div class="product-card">
+            <img src="Ellipse 121.png" alt="Vivo X200">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo X200</h3>
+                    <span class="price">$54000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch pink"></span>
+                    <span class="color-swatch light-blue"></span>
+                    <span class="color-swatch black"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 92.png" alt="Vivo V50e">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo V50e</h3>
+                    <span class="price">$31000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch red-pink"></span>
+                    <span class="color-swatch light-gray"></span>
+                    <span class="color-swatch teal"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 93.png" alt="Vivo Y300">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo Y300</h3>
+                    <span class="price">$21000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch dark-gray"></span>
+                    <span class="color-swatch light-gray"></span>
+                    <span class="color-swatch teal"></span>
+                </div>
+            </div>
+        </div>
+         <div class="product-card">
+            <img src="Ellipse 94.png" alt="Vivo X100">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo X100</h3>
+                    <span class="price">$54000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch light-blue"></span>
+                    <span class="color-swatch gray-blue"></span>
+                </div>
+            </div>
+        </div>
+         <div class="product-card">
+            <img src="Ellipse 95.png" alt="Vivo V50">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo V50</h3>
+                    <span class="price">$3899</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch red-pink"></span>
+                    <span class="color-swatch light-gray"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 96.png" alt="Vivo V40">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo V40</h3>
+                    <span class="price">$34000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-teal"></span>
+                    <span class="color-swatch swatch-dark-teal"></span>
+                    <span class="color-swatch swatch-gray-blue"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 97.png" alt="Vivo Y29">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo Y29</h3>
+                    <span class="price">$17000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-dark-teal"></span>
+                    <span class="color-swatch swatch-light-teal"></span>
+                    <span class="color-swatch swatch-white"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 98.png" alt="Vivo V30">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo V30</h3>
+                    <span class="price">$34000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-dark-teal"></span>
+                    <span class="color-swatch swatch-light-teal"></span>
+                    <span class="color-swatch swatch-white"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 99.png" alt="Vivo Y27">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo Y27</h3>
+                    <span class="price">$12000</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-light-teal"></span>
+                    <span class="color-swatch swatch-light-green"></span>
+                    <span class="color-swatch swatch-light-purple"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 100.png" alt="Vivo T3x">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo T3x</h3>
+                    <span class="price">$11999</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-dark-teal"></span>
+                    <span class="color-swatch swatch-white"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 101.png" alt="Vivo X Fold 5">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo X Fold 5</h3>
+                    <span class="price">$1,40,999</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-gray-blue"></span>
+                    <span class="color-swatch swatch-white"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 102.png" alt="Vivo T4x">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo T4x</h3>
+                    <span class="price">$14600</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-gray-blue"></span>
+                    <span class="color-swatch swatch-light-teal"></span>
+                    <span class="color-swatch swatch-white"></span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="Ellipse 103.png" alt="Vivo V20">
+            <div class="card-details">
+                <div class="name-price">
+                    <h3>Vivo V20</h3>
+                    <span class="price">$27990</span>
+                </div>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-to-card-btn">Add To Card</button>
+                <div class="color-options">
+                    <span class="color-swatch swatch-pink-purple"></span>
+                    <span class="color-swatch swatch-white"></span>
+                    <span class="color-swatch swatch-black"></span>
+                </div>
+            </div>
+        </div>
+
+        </div>  
+    
+    </main>
+
+
+
+     <footer>
+    <div class="footer-container">
+        <div class="footer-section brand-section">
+            <div class="logo">
+                <img src="logo1.png" width="200px" alt="logo">
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Links</h4>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section contact-section">
+            <h4>Contact US</h4>
+            <div class="contact-item">
+                <img src="notebook-of-contacts.png" alt="contacts" width="20px">  +917789879034
+            </div>
+            <div class="contact-item">
+                <img src="email.png" alt="email" width="20px"> nazer2000@gmail
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="social-icons">
+            <img src="google.png" alt="google" width="20px">
+            <img src="twitter.png" alt="twitter" width="20px">
+            <img src="linkedin.png" alt="linkedin" width="20px">
+            <img src="facebook.png" alt="facebook" width="20px">
+        </div>
+    </div>
+    </footer>
+   </div> 
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+  AOS.init()
+  </script>
+    
+</body>
+</html>

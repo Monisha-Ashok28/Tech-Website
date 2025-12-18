@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Brands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+     * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inika', serif;
+    }
+    body {
+        margin: 0;
+        background-color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Inika', serif;
+    }
+    ::-webkit-scrollbar{
+        display: none;
+    }
+    .main-header {
+        background-color: #DC9AF2; 
+        padding: 10px 20px;
+        display: grid;
+        grid-template-rows: auto auto;
+        width: 1440px;
+        height: 240px;
+        top: 10px;
+        border-radius: 5px;
+    }
+    .top-header-content{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo-container {
+        display: flex;
+        align-items: center;
+    }
+    .logo-container img{
+        margin-left: 30px;
+    }
+    .company-name {
+        font-weight: bold;
+        font-size: 1.5em;
+        color: black;
+        font-family: 'Inika', serif;
+    }
+    .search-container {
+        display: flex;
+        padding: 10px 450px;
+        margin: 20px;
+        max-width: 700px;
+        background-color: white;
+        border-radius: 10px;
+    }
+    .search-container input {
+        padding: 5px;
+        border: none;
+        outline: none;
+        border-radius: 4px 0 0 4px;
+        color: #e7e5e5;
+        font-size: 1.5rem;
+        margin-left: -420px;
+    }
+    .search{
+        margin-left: 500px;
+    }
+    .search-container{
+        pointer-events: none;
+    }
+    .nav-links ul {
+        list-style: none;
+        display: flex;
+    }
+    .nav-links ul li a {
+        text-decoration: none;
+        color: black;
+        display: flex;
+        font-weight: bold;
+        font-family: 'Inika', serif;
+        font-size: 1.2em;
+        padding: 10px 30px;
+    }
+    .header-actions {
+        display: flex;
+        align-items: center;
+    }
+    .header-actions img {
+        margin-right: 50px;
+        cursor: pointer;
+        font-size: 1.2em;
+    }
+    .register-btn {
+        background-color: #32cd32;
+        color: black;
+        border: none;
+        padding: 5px 25px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-right: 350px;
+        font-size: 15px;
+    }
+    .bottom-row {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+    }
+    .nav-links{
+        margin-right: 450px;
+    }
+    @media (max-width: 768px) {
+        .main-header {
+            width: 100%; 
+            height: auto;
+            padding: 10px;
+            display: block; 
+        }
+        .top-header-content {
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+        .logo-container {
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .logo-container img {
+            margin-left: 0; 
+        }
+        .search-container {
+            padding: 5px 10px;
+            margin: 10px auto;
+            max-width: 90%;
+            pointer-events: auto; 
+        }
+        .search-container input {
+            width: 100%;
+            margin-left: 0;
+            font-size: 1rem;
+        }
+        .search {
+            margin-left: 10px; 
+        }
+        .header-actions {
+            justify-content: center;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .register-btn {
+            margin-right: 0;
+            margin-left: 10px;
+        }
+        .bottom-row {
+            display: block; 
+            text-align: center;
+        }
+        .nav-links {
+            margin-right: 0; 
+            width: 100%;
+        }
+        .nav-links ul {
+            flex-direction: column; 
+            padding: 0;
+        }
+        .nav-links ul li a {
+            padding: 10px;
+            border-bottom: 1px solid #ddd; 
+        }
+    }
+
+      /* main section */
+    .head {
+        text-align: center;
+        font-size: 1em;
+        margin: 30px;
+        margin-bottom: 30px;
+    }
+    h2 {
+        font-size: 1.7em;
+        margin-top: 30px;
+        margin-bottom: 35px;
+        font-weight: bold;
+    }
+    .brand-section1{
+        margin: 40px;
+        margin-left: 350px;
+    }
+    .brand-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 100px;
+        max-width: 600px;
+        margin-left: 100px;
+    }
+    .brand-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: 5px;
+        height: 45px;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+    .brand-item img {
+        max-height: 220px;
+        max-width: 220px;
+        object-fit: contain;
+    }
+    @media (max-width:768px){
+        .brand-section1{
+            margin: 10px;
+        }
+        .brand-grid{
+            gap: 20px;
+        }
+        .brand-item img{
+            max-height: 150px;
+            max-width: 150px;
+        }
+    }
+
+
+     /* footer */
+    footer {
+        background-color: #DCFF16 ; 
+        padding: 40px 5% 20px;
+        color: #000;
+        font-family: 'Inika', serif;
+        margin-top: auto;
+        width: 1440px;
+        height: 335px;
+    }
+    .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 20px;
+    }
+    .footer-section {
+        flex: 1;
+        min-width: 220px;
+    }
+    .footer-section h4{
+        margin-bottom: 20px;
+    }
+    .brand-section {
+        min-width: 200px;
+    }
+    .logo {
+        background-color: transparent;
+        margin-left: -40px;
+        margin-top: -40px;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    li a {
+        color: #000;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 15px;
+        pointer-events: auto;
+    }
+    .contact-item {
+        margin-bottom: 10px;
+    }
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 20px auto 0;
+        text-align: right;
+    }
+    .social-icons img {
+        color: #000;
+        margin-left: 40px;
+    }
+    @media (max-width: 768px) {
+        footer {
+            width: 100%; 
+            height: auto; 
+            padding: 20px 5%; 
+        }
+        .footer-container {
+            flex-direction: column; 
+            gap: 30px;
+        }
+        .footer-section {
+            min-width: 100%;
+            text-align: center; 
+        }
+        .brand-section {
+            min-width: 100%;
+        }
+        .logo {
+            margin: 0 auto 10px;
+            display: block;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .social-icons img {
+            margin: 0 10px;
+        }
+    }
+
+
+
+
+</style>
+</head>
+<body>
+     <div data-aos="slide-right" data-aos-duration="1000">
+    <header class="main-header">
+    <div class="top-header-content">
+        <div class="logo-container">
+            <img src="logo.png" width="120px" alt="logo">
+            <div class="logo-graphic"></div> 
+        </div>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search For">
+            <img class="search"  src="search.png" width="24px" alt="search">
+        </div>
+        <div class="header-actions">
+            <img src="grocery-store.png" width="28px" alt="cart">
+            <img src="bell.png" width="28px" alt="bell">
+            <a href="register.html"><button class="register-btn">Log Out</button></a>
+        </div>
+    </div>
+    <div class="bottom-row">
+        <div class="company-name">Tech Company</div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>  
+    </div>     
+    </header>
+
+    
+    <header class="head">
+        <h1>All Brands Are Available</h1>
+    </header>
+
+    <main>
+        <section class="brand-section1">
+            <h2>Mobiles Brands</h2>
+            <div class="brand-grid">
+                <div class="brand-item vivo">
+                    <a href="vivo.html"><img src="Rectangle 234.png" alt="Vivo"></a>
+                </div>
+                <div class="brand-item realme">
+                    <a href="realme.html"><img src="Rectangle 227.png" alt="Realme"></a>
+                </div>
+                <div class="brand-item mi">
+                    <img src="Rectangle 228.png" alt="MI">
+                </div>
+                <div class="brand-item iphone">
+                    <img src="Rectangle 213.png" alt="iPhone">
+                    <span>iPhone</span>
+                </div>
+                <div class="brand-item oppo">
+                    <img src="Rectangle 290.png" alt="Oppo">
+                </div>
+                <div class="brand-item infinix">
+                    <img src="Rectangle 215.png" alt="Infinix">
+                </div>
+                <div class="brand-item asus">
+                    <img src="Rectangle 240.png" alt="ASUS">
+                </div>
+                <div class="brand-item oneplus">
+                    <img src="Rectangle 217.png" alt="OnePlus">
+                </div>
+                <div class="brand-item iqoo">
+                    <img src="Rectangle 235.png" alt="iQOO">
+                </div>
+                <div class="brand-item poco">
+                    <img src="Rectangle 243.png" alt="POCO">
+                </div>
+            </div>
+        </section>
+        <section class="brand-section1">
+            <h2>Electro Product Brands</h2>
+            <div class="brand-grid">
+                <div class="brand-item lg">
+                    <img src="Rectangle 289.png" alt="LG">
+                </div>
+                <div class="brand-item panasonic">
+                    <img src="Rectangle 214.png" alt="Panasonic">
+                </div>
+                <div class="brand-item voltas">
+                    <img src="Rectangle 239.png" alt="Voltas">
+                </div>
+                <div class="brand-item bosch">
+                    <img src="Rectangle 216.png" alt="Bosch">
+                </div>
+                <div class="brand-item daikin">
+                    <img src="Rectangle 241.png" alt="Daikin">
+                </div>
+                <div class="brand-item haier">
+                    <img src="Rectangle 218.png" alt="Haier">
+                </div>
+                <div class="brand-item carrier">
+                    <img src="Rectangle 219.png" alt="Carrier">
+                </div>
+                <div class="brand-item hitachi">
+                    <img src="Rectangle 220.png" alt="Hitachi">
+                </div>
+                <div class="brand-item sony">
+                    <img src="Rectangle 221.png" alt="sony">
+                </div>
+                <div class="brand-item godrej">
+                    <img src="Rectangle 222.png" alt="Godrej">
+                </div>
+                <div class="brand-item whirpool">
+                    <img src="Rectangle 223.png" alt="Whirpool">
+                </div>
+                <div class="brand-item samsung">
+                    <img src="Rectangle 224.png" alt="Samsung">
+                </div>
+                <div class="brand-item philips">
+                    <img src="Rectangle 225.png" alt="Philips">
+                </div>
+                <div class="brand-item rect/">
+                    <img src="Rectangle 226.png" alt="rect/">
+                </div>
+            </div>
+        </section>
+        <section class="brand-section1">
+            <h2>Gaged Brands</h2>
+            <div class="brand-grid">
+                <div class="brand-item realme">
+                    <img src="Rectangle 227.png" alt="Realme">
+                </div>
+                <div class="brand-item mi">
+                    <img src="Rectangle 228.png" alt="Mi">
+                </div>
+                <div class="brand-item Jrl">
+                    <img src="Rectangle 229.png" alt="Jrl">
+                </div>
+                <div class="brand-item boat">
+                    <img src="Rectangle 230.png" alt="Boat">
+                </div>
+                <div class="brand-item fastrack">
+                    <img src="Rectangle 231.png" alt="Fastrack">
+                </div>
+                <div class="brand-item Titan">
+                    <img src="Rectangle 232.png" alt="Titan">
+                </div>
+                <div class="brand-item Jrl">
+                    <img src="Rectangle 233.png" alt="Seiko">
+                </div>
+                <div class="brand-item rolex">
+                    <img src="Rectangle 244.png" alt="Rolex">
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+     <footer>
+    <div class="footer-container">
+        <div class="footer-section brand-section">
+            <div class="logo">
+                <img src="logo1.png" width="200px" alt="logo">
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Links</h4>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section contact-section">
+            <h4>Contact US</h4>
+            <div class="contact-item">
+                <img src="notebook-of-contacts.png" alt="contacts" width="20px">  +917789879034
+            </div>
+            <div class="contact-item">
+                <img src="email.png" alt="email" width="20px"> nazer2000@gmail
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="social-icons">
+            <img src="google.png" alt="google" width="20px">
+            <img src="twitter.png" alt="twitter" width="20px">
+            <img src="linkedin.png" alt="linkedin" width="20px">
+            <img src="facebook.png" alt="facebook" width="20px">
+        </div>
+    </div>
+    </footer>
+   </div> 
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+  AOS.init()
+  </script>
+    
+</body>
+</html>

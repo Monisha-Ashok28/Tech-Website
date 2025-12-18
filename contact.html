@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+     * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inika', serif;
+    }
+    body {
+        margin: 0;
+        background-color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Inika', serif;
+    }
+    ::-webkit-scrollbar{
+        display: none;
+    }
+    .main-header {
+        background-color: #DC9AF2; 
+        padding: 10px 20px;
+        display: grid;
+        grid-template-rows: auto auto;
+        width: 1440px;
+        height: 240px;
+        top: 10px;
+        border-radius: 5px;
+    }
+    .top-header-content{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo-container {
+        display: flex;
+        align-items: center;
+    }
+    .logo-container img{
+        margin-left: 30px;
+    }
+    .company-name {
+        font-weight: bold;
+        font-size: 1.5em;
+        color: black;
+        font-family: 'Inika', serif;
+    }
+    .search-container {
+        display: flex;
+        padding: 10px 450px;
+        margin: 20px;
+        max-width: 700px;
+        background-color: white;
+        border-radius: 10px;
+    }
+    .search-container input {
+        padding: 5px;
+        border: none;
+        outline: none;
+        border-radius: 4px 0 0 4px;
+        color: #e7e5e5;
+        font-size: 1.5rem;
+        margin-left: -420px;
+    }
+    .search{
+        margin-left: 500px;
+    }
+    .search-container{
+        pointer-events: none;
+    }
+    .nav-links ul {
+        list-style: none;
+        display: flex;
+    }
+    .nav-links ul li a {
+        text-decoration: none;
+        color: black;
+        display: flex;
+        font-weight: bold;
+        font-family: 'Inika', serif;
+        font-size: 1.2em;
+        padding: 10px 30px;
+    }
+    .header-actions {
+        display: flex;
+        align-items: center;
+    }
+    .header-actions img {
+        margin-right: 50px;
+        cursor: pointer;
+        font-size: 1.2em;
+    }
+    .register-btn {
+        background-color: #32cd32;
+        color: black;
+        border: none;
+        padding: 5px 25px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-right: 350px;
+        font-size: 15px;
+    }
+    .bottom-row {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+    }
+    .nav-links{
+        margin-right: 450px;
+    }
+    @media (max-width: 768px) {
+        .main-header {
+            width: 100%; 
+            height: auto;
+            padding: 10px;
+            display: block; 
+        }
+        .top-header-content {
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+        .logo-container {
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .logo-container img {
+            margin-left: 0; 
+        }
+        .search-container {
+            padding: 5px 10px;
+            margin: 10px auto;
+            max-width: 90%;
+            pointer-events: auto; 
+        }
+        .search-container input {
+            width: 100%;
+            margin-left: 0;
+            font-size: 1rem;
+        }
+        .search {
+            margin-left: 10px; 
+        }
+        .header-actions {
+            justify-content: center;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .register-btn {
+            margin-right: 0;
+            margin-left: 10px;
+        }
+        .bottom-row {
+            display: block; 
+            text-align: center;
+        }
+        .nav-links {
+            margin-right: 0; 
+            width: 100%;
+        }
+        .nav-links ul {
+            flex-direction: column; 
+            padding: 0;
+        }
+        .nav-links ul li a {
+            padding: 10px;
+            border-bottom: 1px solid #ddd; 
+        }
+    }
+
+    
+    .container {
+        max-width: 800px;
+        width: 100%;
+        margin: 150px;
+        margin-left: 200px;
+    }
+    .main-title {
+        font-size: 1.5em;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+    .content-wrapper {
+        display: flex;
+        gap: 30px; 
+        margin-left: 100px;
+    }
+    .column {
+        display: flex;
+        flex-direction: column;
+        flex: 1; 
+        gap: 20px; 
+    }
+    .card {
+        background-color: #e0e0e0; 
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 25px;
+        display: flex;
+        align-items: center;
+    }
+    .short-card {
+        height: 50px;
+    }
+    .tall-card {
+        flex-grow: 1; 
+        align-items: flex-start;
+    }
+    .card p {
+        margin: 0;
+        font-size: 1em;
+    }
+    .media-support {
+        text-align: center;
+        margin-bottom: 20px;
+        margin-top: 10px;
+    }
+    .media-support p {
+        margin: 0;
+        font-size: 1.5em;
+        font-weight: 600;
+    }
+    .support-line {
+        border-top: 1px solid #333;
+        width: 120px; 
+        margin: 5px auto 0 auto;
+    }
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    .icon {
+        width: 35px; 
+        height: auto;
+    }
+    @media (max-width:768px){
+        .container{
+            margin: 0;
+        }
+        .content-wrapper{
+            margin: 0;
+            flex-direction: column;
+        }
+        .card{
+            padding: 10px;
+        }
+    }
+
+
+     /* footer */
+    footer {
+        background-color: #DCFF16 ; 
+        padding: 40px 5% 20px;
+        color: #000;
+        font-family: 'Inika', serif;
+        margin-top: auto;
+        width: 1440px;
+        height: 335px;
+    }
+    .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 20px;
+    }
+    .footer-section {
+        flex: 1;
+        min-width: 220px;
+    }
+    .footer-section h4{
+        margin-bottom: 20px;
+    }
+    .brand-section {
+        min-width: 200px;
+    }
+    .logo {
+        background-color: transparent;
+        margin-left: -40px;
+        margin-top: -40px;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    li a {
+        color: #000;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 15px;
+        pointer-events: auto;
+    }
+    .contact-item {
+        margin-bottom: 10px;
+    }
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 20px auto 0;
+        text-align: right;
+    }
+    .social-icons img {
+        color: #000;
+        margin-left: 40px;
+    }
+    @media (max-width: 768px) {
+        footer {
+            width: 100%; 
+            height: auto; 
+            padding: 20px 5%; 
+        }
+        .footer-container {
+            flex-direction: column; 
+            gap: 30px;
+        }
+        .footer-section {
+            min-width: 100%;
+            text-align: center; 
+        }
+        .brand-section {
+            min-width: 100%;
+        }
+        .logo {
+            margin: 0 auto 10px;
+            display: block;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .social-icons img {
+            margin: 0 10px;
+        }
+    }
+
+
+
+
+</style>
+
+</head>
+<body>
+    
+
+     <div data-aos="slide-right" data-aos-duration="1000">
+    <header class="main-header">
+    <div class="top-header-content">
+        <div class="logo-container">
+            <img src="logo.png" width="120px" alt="logo">
+            <div class="logo-graphic"></div> 
+        </div>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search For">
+            <img class="search"  src="search.png" width="24px" alt="search">
+        </div>
+        <div class="header-actions">
+            <img src="grocery-store.png" width="28px" alt="cart">
+            <img src="bell.png" width="28px" alt="bell">
+            <a href="register.html"><button class="register-btn">Log Out</button></a>
+        </div>
+    </div>
+    <div class="bottom-row">
+        <div class="company-name">Tech Company</div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>  
+    </div>     
+    </header>
+
+    <main>
+
+        <div class="container">
+        <h1 class="main-title">Contact Us</h1>
+
+        <div class="content-wrapper">
+            <!-- Left Column -->
+            <div class="column left-column">
+                <div class="card short-card">
+                    <p>Office No</p>
+                </div>
+                <div class="card short-card">
+                    <p>Customer Care No</p>
+                </div>
+                <div class="card tall-card">
+                    <p>Office Address</p>
+                </div>
+            </div>
+            <div class="column right-column">
+                <div class="card tall-card">
+                    <p>Feedback</p>
+                </div>
+                <div class="card short-card">
+                    <p>E-mail</p>
+                </div>
+                
+                <div class="media-support">
+                    <p>Media Support</p>
+                    <div class="support-line"></div>
+                </div>
+
+                <div class="social-icons">
+                    <img src="whatsapp-logo.png" alt="WhatsApp Icon" class="icon">
+                    <img src="twitter1.png" alt="Twitter Icon" class="icon">
+                    <img src="youtube.png" alt="YouTube Icon" class="icon">
+                </div>
+            </div>
+        </div>
+        </div>
+
+    </main>
+
+
+
+     <footer>
+    <div class="footer-container">
+        <div class="footer-section brand-section">
+            <div class="logo">
+                <img src="logo1.png" width="200px" alt="logo">
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Links</h4>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section contact-section">
+            <h4>Contact US</h4>
+            <div class="contact-item">
+                <img src="notebook-of-contacts.png" alt="contacts" width="20px">  +917789879034
+            </div>
+            <div class="contact-item">
+                <img src="email.png" alt="email" width="20px"> nazer2000@gmail
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="social-icons">
+            <img src="google.png" alt="google" width="20px">
+            <img src="twitter.png" alt="twitter" width="20px">
+            <img src="linkedin.png" alt="linkedin" width="20px">
+            <img src="facebook.png" alt="facebook" width="20px">
+        </div>
+    </div>
+    </footer>
+   </div> 
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+  AOS.init()
+  </script>
+</body>
+</html>
